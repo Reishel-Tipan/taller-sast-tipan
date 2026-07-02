@@ -28,5 +28,5 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: http://localhost:9000
         run: |
-          & "D:\sonar-scanner-cli-8.0.1.6346-windows-x64\sonar-scanner-8.0.1.6346-windows-x64\bin\sonar-scanner.bat" "-Dsonar.token=$env:SONAR_TOKEN" "-Dsonar.host.url=$env:SONAR_HOST_URL"
+          & "D:\sonar-scanner-cli-8.0.1.6346-windows-x64\sonar-scanner-8.0.1.6346-windows-x64\bin\sonar-scanner.bat" "-Dsonar.projectKey=taller-sast" "-Dsonar.projectName=taller-sast" "-Dsonar.sources=apps" "-Dsonar.exclusions=**/node_modules/**,**/dist/**,**/*.spec.ts,**/coverage/**,**/.angular/**" "-Dsonar.token=$env:SONAR_TOKEN" "-Dsonar.host.url=$env:SONAR_HOST_URL"
         shell: powershell
