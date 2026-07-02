@@ -1,0 +1,32 @@
+name: Analisis SonarQube
+
+# Se ejecuta en cada push y pull request a la rama del taller
+on:
+  push:
+    branches:
+      - Taller_sast_rdtipan1
+  pull_request:
+    branches:
+      - Taller_sast_rdtipan1
+
+jobs:
+  sonarqube:
+    name: Escaneo SonarQube
+    # Corre en tu propia maquina (runner self-hosted) para poder
+    # alcanzar el SonarQube local en http://localhost:9000
+    runs-on: self-hosted
+
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+        with:
+          # Trae todo el historial para un mejor analisis
+          fetch-depth: 0
+
+      - name: Ejecutar el analisis con SonarScanner
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: http://localhost:9000
+        run: |
+          & "D:\sonar-scanner-cli-8.0.1.6346-windows-x64\sonar-scanner-8.0.1.6346-windows-x64\bin\sonar-scanner.bat" "-Dsonar.token=$env:SONAR_TOKEN" "-Dsonar.host.url=$env:SONAR_HOST_URL"
+        shell: powershell
